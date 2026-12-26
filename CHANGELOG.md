@@ -15,4 +15,4 @@
 
 ### Upgrade
 
-- Requires Aides 0.8.3 or later. Choose a diary dataset and grant only the operations you need. A USDA connection is optional.
+- Choose a diary dataset and grant only the operations you need. A USDA connection is optional.
