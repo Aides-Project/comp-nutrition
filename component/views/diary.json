@@ -1,0 +1,826 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.diary.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "pantrySearch": "",
+    "item": "",
+    "date": "",
+    "time": "",
+    "meal": "",
+    "quantity": 1,
+    "unit": "serving",
+    "people": 1,
+    "edit-date": "",
+    "edit-time": "",
+    "edit-meal": "",
+    "edit-quantity": 1,
+    "edit-unit": "serving",
+    "edit-people": 1,
+    "mealsSearch": ""
+  },
+  "dataSources": [
+    {
+      "id": "meals",
+      "operation": "browse",
+      "input": {
+        "section": "meals",
+        "search": "$state.mealsSearch"
+      }
+    },
+    {
+      "id": "pantry",
+      "operation": "browse",
+      "input": {
+        "section": "pantry",
+        "search": "$state.pantrySearch"
+      }
+    },
+    {
+      "id": "week",
+      "operation": "weekly",
+      "input": {}
+    }
+  ],
+  "actions": [
+    {
+      "name": "@l10n:preview",
+      "id": "new",
+      "operation": "portion",
+      "input": {
+        "revision": "$data.pantry.revision",
+        "id": "$new.id",
+        "mode": "new",
+        "item": "$state.item",
+        "date": "$state.date",
+        "time": "$state.time",
+        "meal": "$state.meal",
+        "quantity": "$state.quantity",
+        "unit": "$state.unit",
+        "people": "$state.people"
+      }
+    },
+    {
+      "name": "@l10n:saveMeal",
+      "id": "save-new",
+      "operation": "save-meal",
+      "input": {
+        "records": "$result.records",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "name": "@l10n:update",
+      "id": "edit",
+      "operation": "portion",
+      "input": {
+        "revision": "$data.meals.revision",
+        "id": "$row.id",
+        "mode": "edit",
+        "item": "$row.id",
+        "version": "$row.version",
+        "date": "$state.edit-date",
+        "time": "$state.edit-time",
+        "meal": "$state.edit-meal",
+        "quantity": "$state.edit-quantity",
+        "unit": "$state.edit-unit",
+        "people": "$state.edit-people"
+      }
+    },
+    {
+      "name": "@l10n:saveMeal",
+      "id": "save-edit",
+      "operation": "save-meal",
+      "input": {
+        "records": "$result.edits",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "name": "@l10n:repeat",
+      "id": "repeat",
+      "operation": "portion",
+      "input": {
+        "revision": "$data.meals.revision",
+        "id": "$new.id",
+        "mode": "repeat",
+        "item": "$row.id",
+        "version": "$row.version",
+        "date": "$state.edit-date",
+        "time": "$state.edit-time",
+        "meal": "$state.edit-meal",
+        "quantity": "$state.edit-quantity",
+        "unit": "$state.edit-unit",
+        "people": "$state.edit-people"
+      }
+    },
+    {
+      "name": "@l10n:saveMeal",
+      "id": "save-repeat",
+      "operation": "save-meal",
+      "input": {
+        "records": "$result.copies",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "name": "@l10n:removeMeal",
+      "id": "delete-meal",
+      "operation": "delete-meal",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "revision": "$data.meals.revision"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "navigation",
+      "title": "@l10n:view.pantry.name",
+      "target": "pantry"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:private"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:mealHelp"
+    },
+    {
+      "type": "search",
+      "title": "@l10n:searchFood",
+      "id": "pantrySearch"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:total",
+          "source": "pantry",
+          "fields": [
+            "total"
+          ],
+          "columns": {
+            "total": {
+              "label": "@l10n:total"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:page",
+          "source": "pantry",
+          "fields": [
+            "page"
+          ],
+          "columns": {
+            "page": {
+              "label": "@l10n:page"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:pages",
+          "source": "pantry",
+          "fields": [
+            "pages"
+          ],
+          "columns": {
+            "pages": {
+              "label": "@l10n:pages"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:add",
+      "children": [
+        {
+          "type": "picker",
+          "title": "@l10n:pick",
+          "id": "item",
+          "source": "pantry",
+          "fields": [
+            "id",
+            "label"
+          ],
+          "required": true
+        },
+        {
+          "type": "input",
+          "title": "@l10n:date",
+          "id": "date",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:time",
+          "id": "time",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:meal",
+          "id": "meal",
+          "required": true
+        },
+        {
+          "type": "number",
+          "title": "@l10n:quantity",
+          "id": "quantity",
+          "required": true,
+          "integer": false
+        },
+        {
+          "type": "picker",
+          "title": "@l10n:unit",
+          "id": "unit",
+          "options": [
+            "serving",
+            "batch",
+            "g"
+          ],
+          "optionLabels": [
+            "@l10n:serving",
+            "@l10n:batch",
+            "@l10n:g"
+          ],
+          "required": true
+        },
+        {
+          "type": "number",
+          "title": "@l10n:people",
+          "id": "people",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:preview",
+          "action": "new"
+        },
+        {
+          "type": "result",
+          "action": "new",
+          "fields": [
+            "weight",
+            "perServing"
+          ],
+          "columns": {
+            "weight": {
+              "label": "@l10n:weight",
+              "format": "decimal",
+              "scale": 2
+            },
+            "perServing": {
+              "label": "@l10n:perServing",
+              "format": "decimal",
+              "scale": 2
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "new",
+          "itemsKey": "records",
+          "fields": [
+            "date",
+            "time",
+            "timeZone",
+            "meal",
+            "name",
+            "basis",
+            "people",
+            "grams",
+            "kcal",
+            "protein",
+            "fat",
+            "carbs",
+            "source"
+          ],
+          "columns": {
+            "date": {
+              "label": "@l10n:date",
+              "format": "date"
+            },
+            "time": {
+              "label": "@l10n:time"
+            },
+            "timeZone": {
+              "label": "@l10n:timeZone"
+            },
+            "meal": {
+              "label": "@l10n:meal"
+            },
+            "name": {
+              "label": "@l10n:name"
+            },
+            "basis": {
+              "label": "@l10n:basis",
+              "format": "decimal",
+              "scale": 2
+            },
+            "people": {
+              "label": "@l10n:people"
+            },
+            "grams": {
+              "label": "@l10n:grams",
+              "format": "decimal",
+              "scale": 2
+            },
+            "kcal": {
+              "label": "@l10n:kcal",
+              "format": "decimal",
+              "scale": 2
+            },
+            "protein": {
+              "label": "@l10n:protein",
+              "format": "decimal",
+              "scale": 2
+            },
+            "fat": {
+              "label": "@l10n:fat",
+              "format": "decimal",
+              "scale": 2
+            },
+            "carbs": {
+              "label": "@l10n:carbs",
+              "format": "decimal",
+              "scale": 2
+            },
+            "source": {
+              "label": "@l10n:source",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:saveMeal",
+          "action": "save-new"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:unknown"
+    },
+    {
+      "type": "stat",
+      "title": "@l10n:timeZone",
+      "source": "week",
+      "fields": [
+        "timeZone"
+      ],
+      "columns": {
+        "timeZone": {
+          "label": "@l10n:timeZone"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "title": "@l10n:week",
+      "source": "week",
+      "fields": [
+        "date",
+        "count",
+        "kcal",
+        "protein",
+        "fat",
+        "carbs"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:date",
+          "format": "date"
+        },
+        "count": {
+          "label": "@l10n:count"
+        },
+        "kcal": {
+          "label": "@l10n:kcal",
+          "format": "decimal",
+          "scale": 2
+        },
+        "protein": {
+          "label": "@l10n:protein",
+          "format": "decimal",
+          "scale": 2
+        },
+        "fat": {
+          "label": "@l10n:fat",
+          "format": "decimal",
+          "scale": 2
+        },
+        "carbs": {
+          "label": "@l10n:carbs",
+          "format": "decimal",
+          "scale": 2
+        }
+      }
+    },
+    {
+      "type": "search",
+      "title": "@l10n:searchMeals",
+      "id": "mealsSearch"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:total",
+          "source": "meals",
+          "fields": [
+            "total"
+          ],
+          "columns": {
+            "total": {
+              "label": "@l10n:total"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:page",
+          "source": "meals",
+          "fields": [
+            "page"
+          ],
+          "columns": {
+            "page": {
+              "label": "@l10n:page"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:pages",
+          "source": "meals",
+          "fields": [
+            "pages"
+          ],
+          "columns": {
+            "pages": {
+              "label": "@l10n:pages"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "@l10n:history",
+      "source": "meals",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:repeatHelp"
+        },
+        {
+          "type": "date",
+          "title": "@l10n:date",
+          "id": "edit-date",
+          "initialField": "date",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:time",
+          "id": "edit-time",
+          "initialField": "time",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:meal",
+          "id": "edit-meal",
+          "initialField": "meal",
+          "required": true
+        },
+        {
+          "type": "number",
+          "title": "@l10n:quantity",
+          "id": "edit-quantity",
+          "initialField": "quantity",
+          "required": true,
+          "integer": false
+        },
+        {
+          "type": "picker",
+          "title": "@l10n:unit",
+          "id": "edit-unit",
+          "initialField": "unit",
+          "options": [
+            "serving",
+            "batch",
+            "g"
+          ],
+          "optionLabels": [
+            "@l10n:serving",
+            "@l10n:batch",
+            "@l10n:g"
+          ],
+          "required": true
+        },
+        {
+          "type": "number",
+          "title": "@l10n:people",
+          "id": "edit-people",
+          "initialField": "people",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:update",
+          "action": "edit"
+        },
+        {
+          "type": "result",
+          "action": "edit",
+          "fields": [
+            "weight",
+            "perServing"
+          ],
+          "columns": {
+            "weight": {
+              "label": "@l10n:weight",
+              "format": "decimal",
+              "scale": 2
+            },
+            "perServing": {
+              "label": "@l10n:perServing",
+              "format": "decimal",
+              "scale": 2
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "edit",
+          "itemsKey": "edits",
+          "fields": [
+            "date",
+            "time",
+            "timeZone",
+            "meal",
+            "name",
+            "basis",
+            "people",
+            "grams",
+            "kcal",
+            "protein",
+            "fat",
+            "carbs",
+            "source"
+          ],
+          "columns": {
+            "date": {
+              "label": "@l10n:date",
+              "format": "date"
+            },
+            "time": {
+              "label": "@l10n:time"
+            },
+            "timeZone": {
+              "label": "@l10n:timeZone"
+            },
+            "meal": {
+              "label": "@l10n:meal"
+            },
+            "name": {
+              "label": "@l10n:name"
+            },
+            "basis": {
+              "label": "@l10n:basis",
+              "format": "decimal",
+              "scale": 2
+            },
+            "people": {
+              "label": "@l10n:people"
+            },
+            "grams": {
+              "label": "@l10n:grams",
+              "format": "decimal",
+              "scale": 2
+            },
+            "kcal": {
+              "label": "@l10n:kcal",
+              "format": "decimal",
+              "scale": 2
+            },
+            "protein": {
+              "label": "@l10n:protein",
+              "format": "decimal",
+              "scale": 2
+            },
+            "fat": {
+              "label": "@l10n:fat",
+              "format": "decimal",
+              "scale": 2
+            },
+            "carbs": {
+              "label": "@l10n:carbs",
+              "format": "decimal",
+              "scale": 2
+            },
+            "source": {
+              "label": "@l10n:source",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:saveMeal",
+          "action": "save-edit"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:repeat",
+          "action": "repeat"
+        },
+        {
+          "type": "result",
+          "action": "repeat",
+          "fields": [
+            "weight",
+            "perServing"
+          ],
+          "columns": {
+            "weight": {
+              "label": "@l10n:weight",
+              "format": "decimal",
+              "scale": 2
+            },
+            "perServing": {
+              "label": "@l10n:perServing",
+              "format": "decimal",
+              "scale": 2
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "repeat",
+          "itemsKey": "copies",
+          "fields": [
+            "date",
+            "time",
+            "timeZone",
+            "meal",
+            "name",
+            "basis",
+            "people",
+            "grams",
+            "kcal",
+            "protein",
+            "fat",
+            "carbs",
+            "source"
+          ],
+          "columns": {
+            "date": {
+              "label": "@l10n:date",
+              "format": "date"
+            },
+            "time": {
+              "label": "@l10n:time"
+            },
+            "timeZone": {
+              "label": "@l10n:timeZone"
+            },
+            "meal": {
+              "label": "@l10n:meal"
+            },
+            "name": {
+              "label": "@l10n:name"
+            },
+            "basis": {
+              "label": "@l10n:basis",
+              "format": "decimal",
+              "scale": 2
+            },
+            "people": {
+              "label": "@l10n:people"
+            },
+            "grams": {
+              "label": "@l10n:grams",
+              "format": "decimal",
+              "scale": 2
+            },
+            "kcal": {
+              "label": "@l10n:kcal",
+              "format": "decimal",
+              "scale": 2
+            },
+            "protein": {
+              "label": "@l10n:protein",
+              "format": "decimal",
+              "scale": 2
+            },
+            "fat": {
+              "label": "@l10n:fat",
+              "format": "decimal",
+              "scale": 2
+            },
+            "carbs": {
+              "label": "@l10n:carbs",
+              "format": "decimal",
+              "scale": 2
+            },
+            "source": {
+              "label": "@l10n:source",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:saveMeal",
+          "action": "save-repeat"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:removeMeal",
+          "action": "delete-meal"
+        }
+      ],
+      "fields": [
+        "date",
+        "meal",
+        "name",
+        "grams",
+        "kcal",
+        "time",
+        "timeZone",
+        "source",
+        "protein",
+        "fat",
+        "carbs"
+      ],
+      "columns": {
+        "date": {
+          "label": "@l10n:date",
+          "format": "date"
+        },
+        "meal": {
+          "label": "@l10n:meal"
+        },
+        "name": {
+          "label": "@l10n:name"
+        },
+        "grams": {
+          "label": "@l10n:grams",
+          "format": "decimal",
+          "scale": 2
+        },
+        "kcal": {
+          "label": "@l10n:kcal",
+          "format": "decimal",
+          "scale": 2
+        },
+        "time": {
+          "label": "@l10n:time",
+          "detail": true
+        },
+        "timeZone": {
+          "label": "@l10n:timeZone",
+          "detail": true
+        },
+        "source": {
+          "label": "@l10n:source",
+          "format": "lines",
+          "detail": true
+        },
+        "protein": {
+          "label": "@l10n:protein",
+          "format": "decimal",
+          "scale": 2,
+          "detail": true
+        },
+        "fat": {
+          "label": "@l10n:fat",
+          "format": "decimal",
+          "scale": 2,
+          "detail": true
+        },
+        "carbs": {
+          "label": "@l10n:carbs",
+          "format": "decimal",
+          "scale": 2,
+          "detail": true
+        }
+      }
+    }
+  ]
+}
