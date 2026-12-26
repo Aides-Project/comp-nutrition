@@ -61,7 +61,7 @@ function main(input, sdk) {
   nutrients.forEach((key,i)=>{
     const value = values[i]
     if (value !== null && (!Number.isFinite(value) || value < 0 || value > 1e8)) throw Error('Check amounts')
-    row[key] = value === null ? '?' : String(value)
+    row[key] = value === null ? '?' : String(Number(value.toPrecision(12)))
   })
   return {revision, records:[row], portionGrams:grams/servings}
 }

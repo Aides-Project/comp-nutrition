@@ -22,7 +22,7 @@ function main(input, sdk) {
     const totals = {count:rows.length, days:new Set(rows.map(r=>r.date)).size}
     for (const field of keys) {
       const value = total(rows,field)
-      totals[field] = value === null ? '?' : String(value)
+      totals[field] = value === null ? '?' : String(Number(value.toPrecision(12)))
     }
     return totals
   }
@@ -31,7 +31,7 @@ function main(input, sdk) {
   const delta = {}
   for (const field of keys) {
     delta[field] = current.days === 7 && previous.days === 7 && current[field] !== '?' && previous[field] !== '?' ?
-      String(Number(current[field])-Number(previous[field])) : '?'
+      String(Number((Number(current[field])-Number(previous[field])).toPrecision(12))) : '?'
   }
   const days = Array.from({length:7},(_,i)=>{
     const date = shift(i-6)

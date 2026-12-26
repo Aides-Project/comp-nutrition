@@ -30,7 +30,7 @@ function main(input, sdk) {
     else {
       const value = Number(raw) * grams / basis
       if (!raw || !Number.isFinite(value) || value < 0 || value > 1e8) throw Error('Check serving size')
-      row[key] = String(value)
+      row[key] = String(Number(value.toPrecision(12)))
     }
   }
   return {revision, records:[row], weight, perServing:basis/servings}

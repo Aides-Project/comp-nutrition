@@ -9,7 +9,7 @@ function main(input, sdk) {
     if (!values.length || values.includes('?')) result[key] = '?'
     else {
       if (values.some(v=>!v || !Number.isFinite(Number(v)) || Number(v)<0)) throw Error('Invalid nutrient')
-      result[key] = String(values.reduce((sum,v)=>sum+Number(v),0))
+      result[key] = String(Number(values.reduce((sum,v)=>sum+Number(v),0).toPrecision(12)))
     }
   }
   return result
