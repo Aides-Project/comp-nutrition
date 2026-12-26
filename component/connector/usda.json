@@ -1,0 +1,323 @@
+{
+  "connections": [
+    {
+      "id": "usda",
+      "origin": "https://api.nal.usda.gov"
+    }
+  ],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Search USDA foods",
+      "aliases": [
+        "搜索美国农业部食品库"
+      ],
+      "description": "Send a food name or brand and page to FoodData Central. Never enter meal or diary information.",
+      "connection": "usda",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 6
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "USDA FoodData Central"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "offline",
+                    "unavailable",
+                    "restricted",
+                    "rateLimited",
+                    "notFound"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "nextPage": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 6
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 86400
+                }
+              },
+              "required": [
+                "source",
+                "status",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "foods": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "brand": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320
+                },
+                "fdcId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "dataType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "name",
+                "fdcId",
+                "dataType"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "foods"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "usda"
+        }
+      }
+    },
+    {
+      "id": "detail",
+      "name": "Check USDA nutrients",
+      "aliases": [
+        "核对 USDA 营养成分"
+      ],
+      "description": "Send only an FDC ID. Check the measurement basis and serving weight before using values.",
+      "connection": "usda",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "fdcId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "fdcId"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "USDA FoodData Central"
+                  ]
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "offline",
+                    "unavailable",
+                    "restricted",
+                    "rateLimited",
+                    "notFound"
+                  ]
+                },
+                "asOf": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "nextPage": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 6
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 86400
+                }
+              },
+              "required": [
+                "source",
+                "status",
+                "asOf"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "foods": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "brand": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 320
+                },
+                "fdcId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "dataType": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "published": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "serving": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "100 g",
+                    "100 mL",
+                    "—"
+                  ]
+                },
+                "kcal": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2000
+                },
+                "protein": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 200
+                },
+                "fat": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 200
+                },
+                "carbs": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 200
+                }
+              },
+              "required": [
+                "name",
+                "fdcId",
+                "dataType",
+                "basis"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "foods"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "usda"
+        }
+      }
+    }
+  ]
+}

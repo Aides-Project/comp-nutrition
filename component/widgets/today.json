@@ -1,0 +1,119 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.today.name",
+  "size": "medium",
+  "refresh": 300,
+  "target": "diary",
+  "dataSources": [
+    {
+      "id": "today",
+      "operation": "today",
+      "input": {}
+    }
+  ],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:date",
+          "source": "today",
+          "fields": [
+            "date"
+          ],
+          "columns": {
+            "date": {
+              "label": "@l10n:date",
+              "format": "date"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:count",
+          "source": "today",
+          "fields": [
+            "count"
+          ],
+          "columns": {
+            "count": {
+              "label": "@l10n:count"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "@l10n:kcal",
+      "source": "today",
+      "fields": [
+        "kcal"
+      ],
+      "columns": {
+        "kcal": {
+          "label": "@l10n:kcal",
+          "format": "decimal",
+          "scale": 2
+        }
+      }
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:protein",
+          "source": "today",
+          "fields": [
+            "protein"
+          ],
+          "columns": {
+            "protein": {
+              "label": "@l10n:protein",
+              "format": "decimal",
+              "scale": 2
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:fat",
+          "source": "today",
+          "fields": [
+            "fat"
+          ],
+          "columns": {
+            "fat": {
+              "label": "@l10n:fat",
+              "format": "decimal",
+              "scale": 2
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:carbs",
+          "source": "today",
+          "fields": [
+            "carbs"
+          ],
+          "columns": {
+            "carbs": {
+              "label": "@l10n:carbs",
+              "format": "decimal",
+              "scale": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:unknown"
+    }
+  ],
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error"
+}

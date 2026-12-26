@@ -1,12 +1,68 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "nutrition",
+  "name": "Nutrition",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.3",
+  "description": "Log meals, scale recipes, compare weekly nutrition and check foods in USDA FoodData Central.",
   "license": "MIT",
+  "icon": "fork.knife",
+  "connectors": [
+    {
+      "id": "diary",
+      "name": "Food diary",
+      "entry": "connector/diary.json"
+    },
+    {
+      "id": "usda",
+      "name": "USDA FoodData Central",
+      "entry": "connector/usda.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "diary",
+      "name": "Meals",
+      "entry": "views/diary.json",
+      "requires": [
+        "connector:diary"
+      ]
+    },
+    {
+      "id": "pantry",
+      "name": "Foods and recipes",
+      "entry": "views/pantry.json",
+      "requires": [
+        "connector:diary"
+      ]
+    },
+    {
+      "id": "usda",
+      "name": "Look up USDA foods",
+      "entry": "views/usda.json",
+      "requires": [
+        "connector:usda"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "today",
+      "name": "Today’s nutrition",
+      "entry": "widgets/today.json",
+      "requires": [
+        "connector:diary"
+      ]
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "review",
+      "name": "Compare weekly nutrition",
+      "entry": "skills/review/SKILL.md",
+      "requires": [
+        "connector:diary"
+      ]
+    }
   ]
 }

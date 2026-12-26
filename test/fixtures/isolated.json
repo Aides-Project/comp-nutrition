@@ -1,0 +1,6 @@
+{
+  "connector": "diary",
+  "page": "diary",
+  "operation": "weekly",
+  "input": {}
+}

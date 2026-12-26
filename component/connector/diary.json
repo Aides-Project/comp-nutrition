@@ -1,0 +1,1542 @@
+{
+  "datasets": [
+    {
+      "id": "diary",
+      "name": "Food diary",
+      "version": 1,
+      "collections": [
+        {
+          "id": "pantry",
+          "unique": [
+            "id",
+            "code"
+          ],
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "code": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 72
+              },
+              "grams": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 100000
+              },
+              "servings": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "ingredients": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 1024
+              },
+              "fdcId": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 15
+              },
+              "published": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 10
+              },
+              "dataType": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 60
+              },
+              "energy": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 32
+              },
+              "kilojoules": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 32
+              },
+              "proteinRaw": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 32
+              },
+              "fatRaw": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 32
+              },
+              "carbsRaw": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 32
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 105
+              },
+              "kcal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "protein": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "fat": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "carbs": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              }
+            },
+            "required": [
+              "id",
+              "code",
+              "name",
+              "grams",
+              "servings",
+              "ingredients",
+              "fdcId",
+              "published",
+              "dataType",
+              "energy",
+              "kilojoules",
+              "proteinRaw",
+              "fatRaw",
+              "carbsRaw",
+              "source",
+              "label",
+              "kcal",
+              "protein",
+              "fat",
+              "carbs"
+            ]
+          }
+        },
+        {
+          "id": "meals",
+          "unique": [
+            "id"
+          ],
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 72
+              },
+              "grams": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 100000
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "basis": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 100000
+              },
+              "servings": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "timeZone": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "time": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 5
+              },
+              "meal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 36
+              },
+              "quantity": {
+                "type": "number",
+                "minimum": 1e-06,
+                "maximum": 100000
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "g",
+                  "batch",
+                  "serving"
+                ]
+              },
+              "people": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "kcal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "protein": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "fat": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "carbs": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "basekcal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "baseprotein": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "basefat": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "basecarbs": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "grams",
+              "source",
+              "basis",
+              "servings",
+              "timeZone",
+              "date",
+              "time",
+              "meal",
+              "quantity",
+              "unit",
+              "people",
+              "kcal",
+              "protein",
+              "fat",
+              "carbs",
+              "basekcal",
+              "baseprotein",
+              "basefat",
+              "basecarbs"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "pantry",
+      "name": "Read foods and recipes",
+      "execution": {
+        "adapter": "storage",
+        "slot": "diary",
+        "action": "list",
+        "collection": "pantry"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "filter": {
+            "type": "object"
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 16
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 32
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 500
+          },
+          "sort": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 500
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "partial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "revision",
+          "partial"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "script"
+      ]
+    },
+    {
+      "id": "save-food",
+      "name": "Save reviewed foods and recipes",
+      "execution": {
+        "adapter": "storage",
+        "slot": "diary",
+        "action": "commit",
+        "collection": "pantry"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "revision",
+          "changed"
+        ]
+      },
+      "effects": [
+        "create",
+        "update"
+      ],
+      "availability": [
+        "view"
+      ],
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "delete-food",
+      "name": "Remove selected foods and recipes",
+      "execution": {
+        "adapter": "storage",
+        "slot": "diary",
+        "action": "delete",
+        "collection": "pantry"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "revision",
+          "id",
+          "version"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "revision",
+          "changed"
+        ]
+      },
+      "effects": [
+        "delete"
+      ],
+      "availability": [
+        "view"
+      ],
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "meals",
+      "name": "Read meal entries",
+      "execution": {
+        "adapter": "storage",
+        "slot": "diary",
+        "action": "list",
+        "collection": "meals"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "filter": {
+            "type": "object"
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 16
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 32
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 500
+          },
+          "sort": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 500
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "partial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "revision",
+          "partial"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "script"
+      ]
+    },
+    {
+      "id": "save-meal",
+      "name": "Save reviewed meal entries",
+      "execution": {
+        "adapter": "storage",
+        "slot": "diary",
+        "action": "commit",
+        "collection": "meals"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "revision",
+          "changed"
+        ]
+      },
+      "effects": [
+        "create",
+        "update"
+      ],
+      "availability": [
+        "view"
+      ],
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "delete-meal",
+      "name": "Remove selected meal entries",
+      "execution": {
+        "adapter": "storage",
+        "slot": "diary",
+        "action": "delete",
+        "collection": "meals"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "revision",
+          "id",
+          "version"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "revision",
+          "changed"
+        ]
+      },
+      "effects": [
+        "delete"
+      ],
+      "availability": [
+        "view"
+      ],
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "browse",
+      "name": "Find foods and meal entries",
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/browse.js",
+        "reads": [
+          "pantry",
+          "meals"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "search": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "pantry",
+              "meals"
+            ]
+          }
+        },
+        "required": [
+          "search",
+          "section"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 24
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "revision",
+          "page",
+          "pages"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ]
+    },
+    {
+      "id": "prepare",
+      "name": "Preview the food or recipe",
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/pantry.js",
+        "reads": [
+          "pantry"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 72
+          },
+          "grams": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 100000
+          },
+          "servings": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "ingredients": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "fdcId": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 15
+          },
+          "published": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "dataType": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 60
+          },
+          "energy": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "kilojoules": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "proteinRaw": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "fatRaw": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "carbsRaw": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "code",
+          "name",
+          "grams",
+          "servings",
+          "ingredients",
+          "fdcId",
+          "published",
+          "dataType",
+          "energy",
+          "kilojoules",
+          "proteinRaw",
+          "fatRaw",
+          "carbsRaw"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          },
+          "portionGrams": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "revision",
+          "portionGrams"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ]
+    },
+    {
+      "id": "portion",
+      "name": "Preview my share",
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/portion.js",
+        "reads": [
+          "pantry",
+          "meals"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "item": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "new",
+              "edit",
+              "repeat"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "time": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          },
+          "meal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 36
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 1e-06,
+            "maximum": 100000
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "batch",
+              "serving"
+            ]
+          },
+          "people": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "item",
+          "mode",
+          "date",
+          "time",
+          "meal",
+          "quantity",
+          "unit",
+          "people"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          },
+          "copies": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000000.0
+          },
+          "perServing": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "revision",
+          "weight",
+          "perServing"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ]
+    },
+    {
+      "id": "weekly",
+      "name": "Compare two weeks of logged meals",
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/weekly.js",
+        "reads": [
+          "meals"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "through": {
+            "type": "string",
+            "format": "date"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "through": {
+            "type": "string",
+            "format": "date"
+          },
+          "previousFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 96
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 500
+                },
+                "days": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 7
+                },
+                "kcal": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "protein": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "fat": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "carbs": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                }
+              },
+              "required": [
+                "date",
+                "count",
+                "days",
+                "kcal",
+                "protein",
+                "fat",
+                "carbs"
+              ]
+            },
+            "maxItems": 7
+          },
+          "current": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 500
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "kcal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "protein": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "fat": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "carbs": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              }
+            },
+            "required": [
+              "count",
+              "days",
+              "kcal",
+              "protein",
+              "fat",
+              "carbs"
+            ]
+          },
+          "previous": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 500
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "kcal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "protein": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "fat": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "carbs": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              }
+            },
+            "required": [
+              "count",
+              "days",
+              "kcal",
+              "protein",
+              "fat",
+              "carbs"
+            ]
+          },
+          "delta": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kcal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "protein": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "fat": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              "carbs": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              }
+            },
+            "required": [
+              "kcal",
+              "protein",
+              "fat",
+              "carbs"
+            ]
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "meal": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 36
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 72
+                },
+                "grams": {
+                  "type": "number",
+                  "minimum": 1e-06,
+                  "maximum": 100000
+                },
+                "kcal": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "protein": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "fat": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                },
+                "carbs": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32
+                }
+              },
+              "required": [
+                "date",
+                "meal",
+                "name",
+                "grams",
+                "kcal",
+                "protein",
+                "fat",
+                "carbs"
+              ]
+            },
+            "maxItems": 4
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "from",
+          "through",
+          "previousFrom",
+          "timeZone",
+          "revision",
+          "items",
+          "current",
+          "previous",
+          "delta",
+          "entries",
+          "offset",
+          "total",
+          "more"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "aliases": [
+        "饮食周报",
+        "一周营养差异"
+      ],
+      "description": "Compare seven civil days ending on through with the prior seven. Missing values are unknown. Page four examples using offset and the same revision."
+    },
+    {
+      "id": "today",
+      "name": "Today’s logged totals",
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/today.js",
+        "reads": [
+          "meals"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 96
+          },
+          "kcal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "protein": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "fat": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "carbs": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "date",
+          "count",
+          "timeZone",
+          "kcal",
+          "protein",
+          "fat",
+          "carbs"
+        ]
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "widget"
+      ]
+    }
+  ]
+}
