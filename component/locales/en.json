@@ -64,7 +64,7 @@
   "history": "Diary entries",
   "saved": "Saved foods and recipes",
   "unknown": "? means unknown. A missing entry or nutrient is never counted as zero.",
-  "private": "Private workspace diary. Blank dates use the workspace host’s local day.",
+  "private": "Private workspace diary. Blank dates use the active time zone shown below.",
   "empty": "No matching records. Clear the search or add a food and record a meal.",
   "error": "Check access, input units and dates. If records changed, reload and review again. Check the receipt before repeating a save.",
   "ui.filter": "Filter",
@@ -97,7 +97,7 @@
   "usda.protein": "Protein (g)",
   "usda.fat": "Fat (g)",
   "usda.carbs": "Carbohydrate (g)",
-  "usda.copy": "Only for 100 g entries, copy the name, FDC ID, data type, publication date and nutrients into a custom food. Set the reference weight to 100 g. Weigh the portion you ate separately. A dash means unknown. Leave unknowns blank. For volume, get a verified gram equivalent before converting.",
+  "usda.copy": "Only for 100 g entries, copy the name, FDC ID, data type, publication date and nutrients into a custom food. Set the reference weight to 100 g. Weigh the portion you ate separately. A dash or an omitted nutrient means unknown. Leave unknowns blank. For volume, get a verified gram equivalent before converting.",
   "usda.states": "partial · check missing values. restricted · check the key. rateLimited · wait before retrying. offline or unavailable · try later. empty or notFound · check the search or ID.",
   "usda.empty": "Search by food or enter a known FDC ID.",
   "usda.error": "Check the connection, access, food name, page and FDC ID. You can still log food manually."
