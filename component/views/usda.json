@@ -1,0 +1,230 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.usda.name",
+  "accessibility": "@l10n:view.usda.name",
+  "emptyState": "@l10n:usda.empty",
+  "errorState": "@l10n:usda.error",
+  "state": {
+    "query": "",
+    "page": "1",
+    "fdcId": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "search",
+      "operation": "search",
+      "name": "@l10n:usda.search",
+      "input": {
+        "query": "$state.query",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:usda.detail",
+      "input": {
+        "fdcId": "$state.fdcId"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:usda.binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:usda.help"
+    },
+    {
+      "type": "input",
+      "id": "query",
+      "title": "@l10n:usda.query",
+      "action": "search"
+    },
+    {
+      "type": "input",
+      "id": "page",
+      "title": "@l10n:usda.page",
+      "action": "search"
+    },
+    {
+      "type": "button",
+      "title": "@l10n:usda.search",
+      "action": "search"
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "itemsKey": "summary",
+      "fields": [
+        "source",
+        "status",
+        "asOf",
+        "nextPage",
+        "retryAfter"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:usda.source"
+        },
+        "status": {
+          "label": "@l10n:usda.status"
+        },
+        "asOf": {
+          "label": "@l10n:usda.asOf",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "nextPage": {
+          "label": "@l10n:usda.nextPage"
+        },
+        "retryAfter": {
+          "label": "@l10n:usda.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "itemsKey": "foods",
+      "fields": [
+        "name",
+        "brand",
+        "fdcId",
+        "dataType",
+        "published"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:usda.name"
+        },
+        "brand": {
+          "label": "@l10n:usda.brand"
+        },
+        "fdcId": {
+          "label": "@l10n:usda.fdcId",
+          "format": "lines"
+        },
+        "dataType": {
+          "label": "@l10n:usda.dataType"
+        },
+        "published": {
+          "label": "@l10n:usda.published",
+          "format": "date"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:usda.choose"
+    },
+    {
+      "type": "input",
+      "id": "fdcId",
+      "title": "@l10n:usda.fdcId",
+      "action": "detail"
+    },
+    {
+      "type": "button",
+      "title": "@l10n:usda.detail",
+      "action": "detail"
+    },
+    {
+      "type": "result",
+      "action": "detail",
+      "itemsKey": "summary",
+      "fields": [
+        "source",
+        "status",
+        "asOf",
+        "nextPage",
+        "retryAfter"
+      ],
+      "columns": {
+        "source": {
+          "label": "@l10n:usda.source"
+        },
+        "status": {
+          "label": "@l10n:usda.status"
+        },
+        "asOf": {
+          "label": "@l10n:usda.asOf",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "nextPage": {
+          "label": "@l10n:usda.nextPage"
+        },
+        "retryAfter": {
+          "label": "@l10n:usda.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "detail",
+      "itemsKey": "foods",
+      "fields": [
+        "name",
+        "brand",
+        "fdcId",
+        "dataType",
+        "published",
+        "serving",
+        "basis",
+        "kcal",
+        "protein",
+        "fat",
+        "carbs"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:usda.name"
+        },
+        "brand": {
+          "label": "@l10n:usda.brand"
+        },
+        "fdcId": {
+          "label": "@l10n:usda.fdcId",
+          "format": "lines"
+        },
+        "dataType": {
+          "label": "@l10n:usda.dataType"
+        },
+        "published": {
+          "label": "@l10n:usda.published",
+          "format": "date"
+        },
+        "serving": {
+          "label": "@l10n:usda.serving"
+        },
+        "basis": {
+          "label": "@l10n:usda.basis"
+        },
+        "kcal": {
+          "label": "@l10n:usda.kcal"
+        },
+        "protein": {
+          "label": "@l10n:usda.protein"
+        },
+        "fat": {
+          "label": "@l10n:usda.fat"
+        },
+        "carbs": {
+          "label": "@l10n:usda.carbs"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:usda.copy"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:usda.states"
+    }
+  ]
+}
