@@ -1,0 +1,247 @@
+[
+  {
+    "connector": "usda",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "Example",
+      "page": "1"
+    },
+    "output": {
+      "summary": [
+        {
+          "source": "USDA FoodData Central",
+          "status": "ok",
+          "asOf": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "foods": [
+        {
+          "name": "Example, cooked",
+          "dataType": "Foundation",
+          "fdcId": "92345",
+          "published": "2025-01-01"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "usda",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "fdcId": "92345"
+    },
+    "output": {
+      "summary": [
+        {
+          "source": "USDA FoodData Central",
+          "status": "ok",
+          "asOf": "2026-01-01T12:00:00Z"
+        }
+      ],
+      "foods": [
+        {
+          "name": "Example, cooked",
+          "dataType": "Foundation",
+          "fdcId": "92345",
+          "published": "2025-01-01",
+          "basis": "100 g",
+          "kcal": 200,
+          "protein": 5,
+          "fat": 8,
+          "carbs": 27
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "usda",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "Example",
+      "diary": "private"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "usda",
+    "operation": "detail",
+    "caller": "agent",
+    "input": {
+      "fdcId": "92345"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "usda",
+    "operation": "search",
+    "caller": "widget",
+    "input": {
+      "query": "Example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "usda",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "fdcId": 92345
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "usda",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "weekly",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "diary",
+    "operation": "today",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept"
+  },
+  {
+    "connector": "diary",
+    "operation": "today",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "weekly",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "weekly",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "weekly",
+    "caller": "agent",
+    "input": {
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "weekly",
+    "caller": "agent",
+    "input": {
+      "through": "2026-02-30"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "weekly",
+    "caller": "agent",
+    "input": {
+      "through": "2026-12-26",
+      "offset": 4,
+      "revision": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "diary",
+    "operation": "delete-meal",
+    "caller": "view",
+    "input": {
+      "id": "a",
+      "version": 1,
+      "revision": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "diary",
+    "operation": "delete-meal",
+    "caller": "agent",
+    "input": {
+      "id": "a",
+      "version": 1,
+      "revision": 2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "delete-meal",
+    "caller": "view",
+    "input": {
+      "id": "a",
+      "version": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "search": "rice",
+      "section": "meals"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "diary",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "search": "rice",
+      "section": "usda"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "save-food",
+    "caller": "view",
+    "input": {
+      "records": [
+        {}
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "meals",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "diary",
+    "operation": "meals",
+    "caller": "script",
+    "input": {},
+    "expect": "accept"
+  }
+]
