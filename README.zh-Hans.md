@@ -44,7 +44,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24 和支持 ecosystemServices 2 的已审工具，按[英文版开发步骤](README.md#development)检查代码、翻译、契约、打包和隔离安装。用合成数据分别验证中英文的正常、空、拒绝和错误状态。在工具正式发布前保留工作流固定版本。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)检查代码、翻译、契约、打包和隔离安装。用合成数据分别验证中英文的正常、空、拒绝和错误状态。
 
 ## 贡献 {#contributing}
 

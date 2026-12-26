@@ -44,7 +44,7 @@ Review the host receipt and reload the selected entry before treating a write as
 
 ## Development
 
-Use Node.js 24 and the [pinned workflow tools](.github/workflows/check.yml). For local ecosystem testing choose an audited checkout supporting ecosystemServices 2. Set AIDES_COMPONENT_CLI to its absolute cli/index.mts path. Keep remote pins unchanged until publication of the approved tools.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Verify that `inspect` lists ecosystemServices v2 under hostRequirements.
 
 ~~~sh
 for step in inspect validate locales test
@@ -53,6 +53,7 @@ do
 done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
 node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/nutrition-1.0.0.zip dist/nutrition-1.0.0.zip.sha256
