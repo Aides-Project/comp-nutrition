@@ -72,10 +72,10 @@ test('Missing weights, volume, duplicate lines, invalid dates, stale versions an
 test('Editing or repeating after a pantry change scales only the original snapshot',()=>{
   const old = host([{...pair,kcal:'600'}],[row])
   const edit = {...lunch,mode:'edit',version:1,item:'c',people:1}
-  const updated = scripts.portion(edit,old).records[0]
+  const updated = scripts.portion(edit,old).edits[0]
   assert.equal(updated.kcal,'300')
   assert.equal(updated.version,1)
-  const copy = scripts.portion({...edit,mode:'repeat',id:'d'},old).records[0]
+  const copy = scripts.portion({...edit,mode:'repeat',id:'d'},old).copies[0]
   assert.equal(copy.version,undefined)
   assert.equal(copy.source,row.source)
   assert.throws(()=>scripts.portion({...edit,version:2},old))

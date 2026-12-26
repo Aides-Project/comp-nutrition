@@ -29,7 +29,10 @@ function main(input, sdk) {
       throw Error('Use ingredient totals for recipes')
     const lines = ingredients.split(/\r?\n/).map(line=>line.trim().split(/\s+/))
     if (lines.length > 16 || new Set(lines.map(line=>line[0])).size !== lines.length) throw Error('Combine repeated ingredients')
-    const rows = read({limit:500})
+    const index = read({limit:500, fields:['code','id']})
+    const ids = lines.map(([key])=>index.find(item=>item.code === key)?.id)
+    if (ids.includes(undefined)) throw Error('Unknown food code')
+    const rows = read({ids})
     const parts = lines.map(line=>{
       const [key, amount] = line
       const food = rows.find(item=>item.code === key)
@@ -63,5 +66,5 @@ function main(input, sdk) {
     if (value !== null && (!Number.isFinite(value) || value < 0 || value > 1e8)) throw Error('Check amounts')
     row[key] = value === null ? '?' : String(Number(value.toPrecision(12)))
   })
-  return {revision, records:[row], portionGrams:grams/servings}
+  return {revision, [version === undefined ? "records" : "edits"]:[row], portionGrams:grams/servings}
 }

@@ -17,6 +17,8 @@ function main(input, sdk) {
   const grams = weight / people
   if (!(grams > 0 && grams <= 100000)) throw Error('Check grams')
   const date = input.date || sdk.context.today
+  if (!/^\d{4}-\d\d-\d\d$/.test(date) || new Date(date+'T00:00:00Z').toISOString().slice(0,10) !== date)
+    throw Error('Check date')
   const time = input.time.trim()
   if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw Error('Check time')
   const timeZone = mode === 'edit' ? item.timeZone : sdk.context.timeZone
@@ -33,5 +35,6 @@ function main(input, sdk) {
       row[key] = String(Number(value.toPrecision(12)))
     }
   }
-  return {revision, records:[row], weight, perServing:basis/servings}
+  const output = mode === 'new' ? 'records' : mode === 'edit' ? 'edits' : 'copies'
+  return {revision, [output]:[row], weight, perServing:basis/servings}
 }

@@ -1,0 +1,599 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.pantry.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "code": "",
+    "name": "",
+    "grams": 100,
+    "servings": 1,
+    "ingredients": "",
+    "fdcId": "",
+    "published": "",
+    "dataType": "",
+    "energy": "",
+    "kilojoules": "",
+    "proteinRaw": "",
+    "fatRaw": "",
+    "carbsRaw": "",
+    "edit-code": "",
+    "edit-name": "",
+    "edit-grams": 100,
+    "edit-servings": 1,
+    "edit-ingredients": "",
+    "edit-fdcId": "",
+    "edit-published": "",
+    "edit-dataType": "",
+    "edit-energy": "",
+    "edit-kilojoules": "",
+    "edit-proteinRaw": "",
+    "edit-fatRaw": "",
+    "edit-carbsRaw": "",
+    "pantrySearch": ""
+  },
+  "dataSources": [
+    {
+      "id": "pantry",
+      "operation": "browse",
+      "input": {
+        "section": "pantry",
+        "search": "$state.pantrySearch"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "@l10n:review",
+      "id": "new",
+      "operation": "prepare",
+      "input": {
+        "revision": "$data.pantry.revision",
+        "id": "$new.id",
+        "code": "$state.code",
+        "name": "$state.name",
+        "grams": "$state.grams",
+        "servings": "$state.servings",
+        "ingredients": "$state.ingredients",
+        "fdcId": "$state.fdcId",
+        "published": "$state.published",
+        "dataType": "$state.dataType",
+        "energy": "$state.energy",
+        "kilojoules": "$state.kilojoules",
+        "proteinRaw": "$state.proteinRaw",
+        "fatRaw": "$state.fatRaw",
+        "carbsRaw": "$state.carbsRaw"
+      }
+    },
+    {
+      "name": "@l10n:saveFood",
+      "id": "save-new",
+      "operation": "save-food",
+      "input": {
+        "records": "$result.records",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "name": "@l10n:update",
+      "id": "edit",
+      "operation": "prepare",
+      "input": {
+        "revision": "$data.pantry.revision",
+        "id": "$row.id",
+        "version": "$row.version",
+        "code": "$state.edit-code",
+        "name": "$state.edit-name",
+        "grams": "$state.edit-grams",
+        "servings": "$state.edit-servings",
+        "ingredients": "$state.edit-ingredients",
+        "fdcId": "$state.edit-fdcId",
+        "published": "$state.edit-published",
+        "dataType": "$state.edit-dataType",
+        "energy": "$state.edit-energy",
+        "kilojoules": "$state.edit-kilojoules",
+        "proteinRaw": "$state.edit-proteinRaw",
+        "fatRaw": "$state.edit-fatRaw",
+        "carbsRaw": "$state.edit-carbsRaw"
+      }
+    },
+    {
+      "name": "@l10n:saveFood",
+      "id": "save-edit",
+      "operation": "save-food",
+      "input": {
+        "records": "$result.edits",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "name": "@l10n:removeFood",
+      "id": "delete-food",
+      "operation": "delete-food",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "revision": "$data.pantry.revision"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "navigation",
+      "title": "@l10n:view.diary.name",
+      "target": "diary"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:pantryHelp"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:recipeHelp"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:sourceHelp"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:unknown"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:newFood",
+      "children": [
+        {
+          "type": "input",
+          "title": "@l10n:code",
+          "id": "code",
+          "required": true
+        },
+        {
+          "type": "input",
+          "title": "@l10n:name",
+          "id": "name",
+          "required": true
+        },
+        {
+          "type": "number",
+          "title": "@l10n:grams",
+          "id": "grams",
+          "required": true,
+          "integer": false
+        },
+        {
+          "type": "number",
+          "title": "@l10n:servings",
+          "id": "servings",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "multiline",
+          "title": "@l10n:ingredients",
+          "id": "ingredients",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:fdcId",
+          "id": "fdcId",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:published",
+          "id": "published",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:dataType",
+          "id": "dataType",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:energy",
+          "id": "energy",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:kilojoules",
+          "id": "kilojoules",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:proteinRaw",
+          "id": "proteinRaw",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:fatRaw",
+          "id": "fatRaw",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:carbsRaw",
+          "id": "carbsRaw",
+          "required": false
+        },
+        {
+          "type": "button",
+          "title": "@l10n:review",
+          "action": "new"
+        },
+        {
+          "type": "result",
+          "action": "new",
+          "fields": [
+            "portionGrams"
+          ],
+          "columns": {
+            "portionGrams": {
+              "label": "@l10n:portionGrams",
+              "format": "decimal",
+              "scale": 2
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "new",
+          "itemsKey": "records",
+          "fields": [
+            "code",
+            "name",
+            "grams",
+            "servings",
+            "kcal",
+            "protein",
+            "fat",
+            "carbs",
+            "source"
+          ],
+          "columns": {
+            "code": {
+              "label": "@l10n:code"
+            },
+            "name": {
+              "label": "@l10n:name"
+            },
+            "grams": {
+              "label": "@l10n:grams",
+              "format": "decimal",
+              "scale": 2
+            },
+            "servings": {
+              "label": "@l10n:servings"
+            },
+            "kcal": {
+              "label": "@l10n:kcal",
+              "format": "decimal",
+              "scale": 2
+            },
+            "protein": {
+              "label": "@l10n:protein",
+              "format": "decimal",
+              "scale": 2
+            },
+            "fat": {
+              "label": "@l10n:fat",
+              "format": "decimal",
+              "scale": 2
+            },
+            "carbs": {
+              "label": "@l10n:carbs",
+              "format": "decimal",
+              "scale": 2
+            },
+            "source": {
+              "label": "@l10n:source",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:saveFood",
+          "action": "save-new"
+        }
+      ]
+    },
+    {
+      "type": "search",
+      "title": "@l10n:searchFood",
+      "id": "pantrySearch"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:total",
+          "source": "pantry",
+          "fields": [
+            "total"
+          ],
+          "columns": {
+            "total": {
+              "label": "@l10n:total"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:page",
+          "source": "pantry",
+          "fields": [
+            "page"
+          ],
+          "columns": {
+            "page": {
+              "label": "@l10n:page"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:pages",
+          "source": "pantry",
+          "fields": [
+            "pages"
+          ],
+          "columns": {
+            "pages": {
+              "label": "@l10n:pages"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "@l10n:saved",
+      "source": "pantry",
+      "children": [
+        {
+          "type": "input",
+          "title": "@l10n:code",
+          "id": "edit-code",
+          "initialField": "code",
+          "required": true
+        },
+        {
+          "type": "input",
+          "title": "@l10n:name",
+          "id": "edit-name",
+          "initialField": "name",
+          "required": true
+        },
+        {
+          "type": "number",
+          "title": "@l10n:grams",
+          "id": "edit-grams",
+          "initialField": "grams",
+          "required": true,
+          "integer": false
+        },
+        {
+          "type": "number",
+          "title": "@l10n:servings",
+          "id": "edit-servings",
+          "initialField": "servings",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "multiline",
+          "title": "@l10n:ingredients",
+          "id": "edit-ingredients",
+          "initialField": "ingredients",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:fdcId",
+          "id": "edit-fdcId",
+          "initialField": "fdcId",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:published",
+          "id": "edit-published",
+          "initialField": "published",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:dataType",
+          "id": "edit-dataType",
+          "initialField": "dataType",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:energy",
+          "id": "edit-energy",
+          "initialField": "energy",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:kilojoules",
+          "id": "edit-kilojoules",
+          "initialField": "kilojoules",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:proteinRaw",
+          "id": "edit-proteinRaw",
+          "initialField": "proteinRaw",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:fatRaw",
+          "id": "edit-fatRaw",
+          "initialField": "fatRaw",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:carbsRaw",
+          "id": "edit-carbsRaw",
+          "initialField": "carbsRaw",
+          "required": false
+        },
+        {
+          "type": "button",
+          "title": "@l10n:update",
+          "action": "edit"
+        },
+        {
+          "type": "result",
+          "action": "edit",
+          "fields": [
+            "portionGrams"
+          ],
+          "columns": {
+            "portionGrams": {
+              "label": "@l10n:portionGrams",
+              "format": "decimal",
+              "scale": 2
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "edit",
+          "itemsKey": "edits",
+          "fields": [
+            "code",
+            "name",
+            "grams",
+            "servings",
+            "kcal",
+            "protein",
+            "fat",
+            "carbs",
+            "source"
+          ],
+          "columns": {
+            "code": {
+              "label": "@l10n:code"
+            },
+            "name": {
+              "label": "@l10n:name"
+            },
+            "grams": {
+              "label": "@l10n:grams",
+              "format": "decimal",
+              "scale": 2
+            },
+            "servings": {
+              "label": "@l10n:servings"
+            },
+            "kcal": {
+              "label": "@l10n:kcal",
+              "format": "decimal",
+              "scale": 2
+            },
+            "protein": {
+              "label": "@l10n:protein",
+              "format": "decimal",
+              "scale": 2
+            },
+            "fat": {
+              "label": "@l10n:fat",
+              "format": "decimal",
+              "scale": 2
+            },
+            "carbs": {
+              "label": "@l10n:carbs",
+              "format": "decimal",
+              "scale": 2
+            },
+            "source": {
+              "label": "@l10n:source",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:saveFood",
+          "action": "save-edit"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:removeFood",
+          "action": "delete-food"
+        }
+      ],
+      "fields": [
+        "code",
+        "name",
+        "grams",
+        "servings",
+        "kcal",
+        "protein",
+        "fat",
+        "carbs",
+        "source"
+      ],
+      "columns": {
+        "code": {
+          "label": "@l10n:code"
+        },
+        "name": {
+          "label": "@l10n:name"
+        },
+        "grams": {
+          "label": "@l10n:grams",
+          "format": "decimal",
+          "scale": 2
+        },
+        "servings": {
+          "label": "@l10n:servings"
+        },
+        "kcal": {
+          "label": "@l10n:kcal",
+          "format": "decimal",
+          "scale": 2,
+          "detail": true
+        },
+        "protein": {
+          "label": "@l10n:protein",
+          "format": "decimal",
+          "scale": 2,
+          "detail": true
+        },
+        "fat": {
+          "label": "@l10n:fat",
+          "format": "decimal",
+          "scale": 2,
+          "detail": true
+        },
+        "carbs": {
+          "label": "@l10n:carbs",
+          "format": "decimal",
+          "scale": 2,
+          "detail": true
+        },
+        "source": {
+          "label": "@l10n:source",
+          "format": "lines",
+          "detail": true
+        }
+      }
+    }
+  ]
+}
