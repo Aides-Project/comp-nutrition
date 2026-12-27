@@ -10,7 +10,7 @@ Keep a private food diary in an Aides Area. Weigh a recipe once, preview your sh
 
 - **Foods and recipes** stores label values, serving weights and optional USDA references. A recipe uses up to 16 distinct saved foods. Review it again to use revised ingredients.
 - **Meals** shows a seven-day table and searchable history. Change a selected entry, repeat it on a different day or undo an incorrect entry by deleting it. Repeats and corrections use the original snapshot, even if a food changes or is removed.
-- **Today’s nutrition** shows only today’s recorded totals and opens Meals. Add the widget to your dashboard if you want other people viewing that screen to see those totals.
+- **Today’s nutrition** shows only today’s recorded totals and opens Meals. In Edit widgets, preview the small, medium and large sizes with sample totals. The preview never reads your diary or contacts USDA. Medium is the default. Once added, anyone viewing the dashboard can see your recorded totals.
 - **Compare weekly nutrition** reports recorded energy, protein, fat and carbohydrate. A question mark means unknown. A week with unlogged days has no comparison delta.
 
 ## Getting started
@@ -34,7 +34,7 @@ Ask “What changed in my logged meals this week?” Check the dates, days logge
 
 ## Requirements
 
-Version 1.0.0 requires Aides 0.8.3 or newer with presentation 4, service 1, ecosystemServices 2 and private local diary controls on the host and client. The workspace host runs the calculations. The diary has no subscription requirement. USDA is optional and subject to its API limits. Recipe assembly checks up to 500 pantry codes. Each report checks up to 500 entries across its date range. Above the limit it stops to avoid displaying incomplete totals. These are estimates from recorded values.
+This development build requires Aides 0.8.6 or newer with widgetPresentation 1, presentation 4, service 1, ecosystemServices 2 and private local diary controls on the host and client. The workspace host runs the calculations. The diary has no subscription requirement. USDA is optional and subject to its API limits. Recipe assembly checks up to 500 pantry codes. Each report checks up to 500 entries across its date range. Above the limit it stops to avoid displaying incomplete totals. These are estimates from recorded values.
 
 ## Permissions
 
@@ -44,7 +44,7 @@ Review the host receipt and reload the selected entry before treating a write as
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Verify that `inspect` lists ecosystemServices v2 under hostRequirements.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). The pin applies to the released package. For this development build use the CLI and SDK from the same checkout supporting `connectors/` and Widget presentation 1. Verify that `inspect` lists ecosystemServices v2 and widgetPresentation v1 under hostRequirements.
 
 ~~~sh
 for step in inspect validate locales test

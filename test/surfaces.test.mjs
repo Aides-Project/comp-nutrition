@@ -100,3 +100,24 @@ test('Consumers use only approved local routes and preserve bilingual controls',
     assert.equal(view.chat,undefined)
   }
 })
+
+test('Today previews show bilingual sample totals with units, independently of the diary read',()=>{
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(widget.size,'medium')
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  assert.deepEqual(widget.dataSources,[{id:'today',operation:'today',input:{}}])
+  assert.deepEqual(op('today').execution.reads,['meals'])
+  const keys=['kcal','protein','fat','carbs']
+  assert.equal(sample.rows.length,keys.length)
+  for(const [i,row] of sample.rows.entries()){
+    const prefix='@l10n:widget.today.sample.'+keys[i]
+    assert.deepEqual(row,{title:prefix+'.title',value:prefix+'.value'})
+    const valueKey=row.value.slice('@l10n:'.length)
+    assert.match(en[valueKey],i===0 ? /^\d+ kcal$/ : /^\d+ g$/)
+    assert.match(zh[valueKey],i===0 ? /^\d+ 千卡$/ : /^\d+ 克$/)
+    assert.equal(parseInt(en[valueKey],10),parseInt(zh[valueKey],10))
+  }
+  const empty=run('today',{},[page([])])
+  for(const key of keys) assert.equal(empty[key],'?')
+})

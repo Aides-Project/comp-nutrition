@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Today’s nutrition in three sizes using sample energy and nutrient totals without opening your diary or contacting USDA.
+
+### Upgrade
+
+- Use Aides 0.8.6 or later on the host and client. No new permissions or diary migration are required.
+
 ## 1.0.0
 
 ### Added
