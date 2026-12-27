@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {runInNewContext} from 'node:vm'
-import diary from '../component/connector/diary.json' with {type:'json'}
+import diary from '../component/connectors/diary.json' with {type:'json'}
 import meals from '../component/views/diary.json' with {type:'json'}
 import pantry from '../component/views/pantry.json' with {type:'json'}
 import widget from '../component/widgets/today.json' with {type:'json'}

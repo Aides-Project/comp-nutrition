@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import usda from '../component/connector/usda.json' with {type:'json'}
+import usda from '../component/connectors/usda.json' with {type:'json'}
 import view from '../component/views/usda.json' with {type:'json'}
 
 test('USDA lookup accepts neither diary fields nor caller-controlled destinations', () => {

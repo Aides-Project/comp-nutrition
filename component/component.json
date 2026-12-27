@@ -3,7 +3,7 @@
   "id": "nutrition",
   "name": "Nutrition",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Log meals, scale recipes, compare weekly nutrition and check foods in USDA FoodData Central.",
   "license": "MIT",
   "icon": "fork.knife",
@@ -11,12 +11,12 @@
     {
       "id": "diary",
       "name": "Food diary",
-      "entry": "connector/diary.json"
+      "entry": "connectors/diary.json"
     },
     {
       "id": "usda",
       "name": "USDA FoodData Central",
-      "entry": "connector/usda.json"
+      "entry": "connectors/usda.json"
     }
   ],
   "views": [

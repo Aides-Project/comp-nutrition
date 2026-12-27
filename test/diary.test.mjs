@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 
 const scripts = Object.fromEntries(['pantry','portion','weekly','today'].map(key=>[
-  key,runInNewContext(readFileSync(new URL('../component/connector/scripts/'+key+'.js',import.meta.url),'utf8')+'\nmain')
+  key,runInNewContext(readFileSync(new URL('../component/connectors/scripts/'+key+'.js',import.meta.url),'utf8')+'\nmain')
 ]))
 const context = {today:'2026-12-26',timeZone:'Australia/Melbourne'}
 function host(pantry=[],meals=[],overrides={}) {

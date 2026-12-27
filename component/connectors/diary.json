@@ -761,7 +761,7 @@
       "name": "Find foods and meal entries",
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/browse.js",
+        "script": "connectors/scripts/browse.js",
         "reads": [
           "pantry",
           "meals"
@@ -841,7 +841,7 @@
       "name": "Preview the food or recipe",
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/pantry.js",
+        "script": "connectors/scripts/pantry.js",
         "reads": [
           "pantry"
         ]
@@ -995,7 +995,7 @@
       "name": "Preview my share",
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/portion.js",
+        "script": "connectors/scripts/portion.js",
         "reads": [
           "pantry",
           "meals"
@@ -1139,7 +1139,7 @@
       "name": "Compare two weeks of logged meals",
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/weekly.js",
+        "script": "connectors/scripts/weekly.js",
         "reads": [
           "meals"
         ]
@@ -1471,7 +1471,7 @@
       "name": "Today’s logged totals",
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/today.js",
+        "script": "connectors/scripts/today.js",
         "reads": [
           "meals"
         ]
